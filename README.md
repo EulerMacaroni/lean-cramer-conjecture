@@ -6,9 +6,9 @@ $$
 \nu_{r,n}=\frac{1}{2\cos\!\left(\frac{r\pi}{n+2r}\right)}.
 $$
 
-**In progress.** Lean verifies [rank one](CramerConjecture/RankOne.lean), [rank $n-1$](CramerConjecture/CorankOne.lean), [full rank](CramerConjecture/TraceBound.lean), and [rank two in dimension four](CramerConjecture/RankTwo.lean). This covers [all positive ranks through dimension four](CramerConjecture.lean).
+Lean proves the [lower bound for every positive rank](CramerConjecture/GeneralLower.lean) using [determinant angles](CramerConjecture/DeterminantAngle.lean). The matching upper bound remains open in the [Lean formalization](CramerConjecture/Distance.lean).
 
-For [arbitrary rank](CramerConjecture/Distance.lean), Lean reduces the lower bound to an inequality for [chains of positive matrices](CramerConjecture/PositiveChain.lean) using [projection flags](CramerConjecture/NilpotentFlag.lean). The general formula remains to be proved in Lean.
+Lean verifies equality for [rank one](CramerConjecture/RankOne.lean), [rank $n-1$](CramerConjecture/CorankOne.lean), [full rank](CramerConjecture/TraceBound.lean), and [rank two in dimension four](CramerConjecture/RankTwo.lean). This covers [all positive ranks through dimension four](CramerConjecture.lean).
 
 ## Papers
 
