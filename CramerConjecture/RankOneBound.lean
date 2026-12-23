@@ -20,9 +20,21 @@ open scoped Matrix.Norms.L2Operator
 
 namespace CramerConjecture
 
-private theorem interpolation {n : ℕ} (hn : 0 < n) :
+theorem half_lt_value_one {n : ℕ} (hn : 0 < n) : 1 / 2 < value 1 n := by
+  have hθ : 0 < π / (n + 2 : ℝ) := by positivity
+  have hlt : π / (n + 2 : ℝ) < π / 2 := by
+    exact div_lt_div_of_pos_left pi_pos (by norm_num) (by simpa using hn)
+  have hc := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hlt⟩
+  have hc' := cos_lt_cos_of_nonneg_of_le_pi_div_two le_rfl hlt.le hθ
+  rw [cos_zero] at hc'
+  simp only [value, Nat.cast_one, mul_one, one_mul]
+  rw [← one_div (2 * cos _)]
+  exact one_div_lt_one_div_of_lt (by positivity) (by linarith)
+
+/-- The partial squared lengths shared by the two bounds in rank one. -/
+theorem exists_rank_one_weights {n : ℕ} (hn : 0 < n) :
     ∃ s : ℕ → ℝ, s 0 = 0 ∧ s n = 1 ∧
-      ∀ k < n, 0 ≤ s k ∧ s k < 1 ∧ (1 - s k) * s (k + 1) = value 1 n ^ 2 := by
+      ∀ k < n, 0 ≤ s k ∧ s k < 1 ∧ s k < s (k + 1) ∧ (1 - s k) * s (k + 1) = value 1 n ^ 2 := by
   let θ := π / (n + 2 : ℝ)
   have hθ : 0 < θ := by unfold θ; positivity
   have hπ : ((n : ℝ) + 2) * θ = π := by
@@ -63,10 +75,14 @@ private theorem interpolation {n : ℕ} (hn : 0 < n) :
     have hlt : s k < 1 := by
       rw [← sub_pos, hdiff]
       positivity
-    refine ⟨div_nonneg hnonneg (by positivity), hlt, ?_⟩
-    rw [hdiff, show value 1 n = (2 * cos θ)⁻¹ by simp [value, θ]]
-    change _ * (u (k + 1) / (2 * cos θ * u (k + 2))) = _
-    field_simp
+    have heq : (1 - s k) * s (k + 1) = value 1 n ^ 2 := by
+      rw [hdiff, show value 1 n = (2 * cos θ)⁻¹ by simp [value, θ]]
+      change _ * (u (k + 1) / (2 * cos θ * u (k + 2))) = _
+      field_simp
+    refine ⟨div_nonneg hnonneg (by positivity), hlt, ?_, heq⟩
+    apply lt_of_mul_lt_mul_left _ (sub_nonneg.mpr hlt.le)
+    rw [heq]
+    nlinarith only [half_lt_value_one hn, sq_nonneg (s k - 1 / 2)]
 
 section Operators
 
@@ -94,7 +110,7 @@ private theorem lower_bound_of_pow_eq_zero {n : ℕ} (hn : 0 < n)
     (hP : IsStarProjection P) (hne : P ≠ 0) (hN : N ^ n = 0) :
     value 1 n ≤ ‖P - N‖ := by
   by_contra! hsmall
-  obtain ⟨s, _, hlast, hstep⟩ := interpolation hn
+  obtain ⟨s, _, hlast, hstep⟩ := exists_rank_one_weights hn
   -- N sends the kernel of N^(k+1) into the kernel of N^k.
   have kernel (k : ℕ) (hk : k ≤ n) (x : E) (hx : (N ^ k) x = 0) (hx' : x ≠ 0) :
       ‖P x‖ ^ 2 < s k * ‖x‖ ^ 2 := by
@@ -103,7 +119,7 @@ private theorem lower_bound_of_pow_eq_zero {n : ℕ} (hn : 0 < n)
       rw [pow_zero] at hx
       exact (hx' hx).elim
     | succ k ih =>
-      obtain ⟨hs, hlt, heq⟩ := hstep k hk
+      obtain ⟨hs, hlt, _, heq⟩ := hstep k hk
       have hprev : ‖P (N x)‖ ^ 2 ≤ s k * ‖N x‖ ^ 2 := by
         by_cases hz : N x = 0
         · simp [hz]

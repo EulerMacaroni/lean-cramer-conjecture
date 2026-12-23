@@ -6,7 +6,7 @@ $$
 \nu_{r,n}=\frac{1}{2\cos\!\left(\frac{r\pi}{n+2r}\right)}.
 $$
 
-**In progress.** Lean verifies existence of minimizers, two lower bounds and the full-rank case. The [general statement](CramerConjecture/Distance.lean) remains to be proved in Lean.
+**In progress.** Lean verifies the [rank-one case](CramerConjecture/RankOne.lean) and the [full-rank case](CramerConjecture/TraceBound.lean). The [general statement](CramerConjecture/Distance.lean) remains to be proved in Lean.
 
 ## Papers
 
