@@ -1,6 +1,7 @@
 module
 
 public import CramerConjecture.CorankOne
+public import CramerConjecture.DeterminantAngle
 public import CramerConjecture.DeterminantStep
 public import CramerConjecture.Distance
 public import CramerConjecture.NilpotentFlag
