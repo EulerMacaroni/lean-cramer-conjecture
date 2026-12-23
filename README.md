@@ -6,7 +6,7 @@ $$
 \nu_{r,n}=\frac{1}{2\cos\!\left(\frac{r\pi}{n+2r}\right)}.
 $$
 
-**In progress.** Lean verifies [rank one](CramerConjecture/RankOne.lean), [rank $n-1$](CramerConjecture/CorankOne.lean) and [full rank](CramerConjecture/TraceBound.lean). The [general statement](CramerConjecture/Distance.lean) remains to be proved in Lean.
+**In progress.** Lean verifies [rank one](CramerConjecture/RankOne.lean), [rank $n-1$](CramerConjecture/CorankOne.lean), [full rank](CramerConjecture/TraceBound.lean), and [rank two in dimension four](CramerConjecture/RankTwo.lean). This covers [all positive ranks through dimension four](CramerConjecture.lean). The [general statement](CramerConjecture/Distance.lean) remains to be proved in Lean.
 
 ## Papers
 
