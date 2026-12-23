@@ -1,14 +1,13 @@
 # Cramer's conjecture in Lean
 
-A Lean 4 formalization of the operator-norm distance from a rank-$r$ orthogonal projection in $M_n(\mathbb C)$ to the nilpotent matrices.
+For every rank-$r$ orthogonal projection $P\in M_n(\mathbb C)$ with $1\le r\le n$, Lean proves
 
 $$
-\nu_{r,n}=\frac{1}{2\cos\!\left(\frac{r\pi}{n+2r}\right)}.
+\min_{N^n=0}\|P-N\|_{\mathrm{op}}
+=\frac{1}{2\cos\!\left(\frac{r\pi}{n+2r}\right)}.
 $$
 
-Lean proves the [lower bound for every positive rank](CramerConjecture/GeneralLower.lean) using [determinant angles](CramerConjecture/DeterminantAngle.lean). The matching upper bound remains open in the [Lean formalization](CramerConjecture/Distance.lean).
-
-Lean verifies equality for [rank one](CramerConjecture/RankOne.lean), [rank $n-1$](CramerConjecture/CorankOne.lean), [full rank](CramerConjecture/TraceBound.lean), and [rank two in dimension four](CramerConjecture/RankTwo.lean). This covers [all positive ranks through dimension four](CramerConjecture.lean).
+[The main theorems](CramerConjecture/GeneralUpper.lean) cover both a fixed projection and the minimum over all projections of rank $r$. The proof combines a [determinant lower bound](CramerConjecture/GeneralLower.lean) with a [frame construction](CramerConjecture/FrameSteps.lean) that attains it.
 
 ## Papers
 

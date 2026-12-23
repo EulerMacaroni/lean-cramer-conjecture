@@ -5,6 +5,7 @@ public import CramerConjecture.DeterminantAngle
 public import CramerConjecture.DeterminantStep
 public import CramerConjecture.Distance
 public import CramerConjecture.GeneralLower
+public import CramerConjecture.GeneralUpper
 public import CramerConjecture.NilpotentFlag
 public import CramerConjecture.PositiveChain
 public import CramerConjecture.RankOneBound
