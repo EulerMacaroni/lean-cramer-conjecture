@@ -69,4 +69,24 @@ theorem distance_eq_iff (A : Mat n) (d : ℝ) :
   · rintro ⟨hlower, N, hN, hupper⟩
     exact le_antisymm ((distance_le A hN).trans hupper) ((hlower M hM).trans hm.ge)
 
+/-- Each power of a matrix within distance one of P loses at most the corank
+of P in rank at each step. -/
+theorem rank_pow_bound_of_norm_lt_one {P N : Mat n} (hP : IsStarProjection P)
+    (h : ‖P - N‖ < 1) (k : ℕ) : n ≤ (N ^ k).rank + k * (n - P.rank) := by
+  have hunit := isUnit_one_sub_of_norm_lt_one h
+  have hmul : (1 - (P - N)) * P = N * P := by
+    rw [sub_mul, one_mul, sub_mul, hP.isIdempotentElem.eq, sub_sub_cancel]
+  have hr : P.rank ≤ N.rank := by
+    have hbound := Matrix.rank_mul_ge (1 - (P - N)) P
+    rw [hmul, Matrix.rank_of_isUnit _ hunit] at hbound
+    have := Matrix.rank_mul_le_left N P
+    omega
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have hstep := Matrix.rank_mul_ge (N ^ k) N
+    rw [Fintype.card_fin, ← pow_succ] at hstep
+    rw [Nat.succ_mul]
+    omega
+
 end CramerConjecture

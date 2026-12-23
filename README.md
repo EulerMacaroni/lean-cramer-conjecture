@@ -6,12 +6,12 @@ $$
 \nu_{r,n}=\frac{1}{2\cos\!\left(\frac{r\pi}{n+2r}\right)}.
 $$
 
-**In progress.** Lean verifies the [rank-one case](CramerConjecture/RankOne.lean) and the [full-rank case](CramerConjecture/TraceBound.lean). The [general statement](CramerConjecture/Distance.lean) remains to be proved in Lean.
+**In progress.** Lean verifies [rank one](CramerConjecture/RankOne.lean), [rank $n-1$](CramerConjecture/CorankOne.lean) and [full rank](CramerConjecture/TraceBound.lean). The [general statement](CramerConjecture/Distance.lean) remains to be proved in Lean.
 
 ## Papers
 
 - [Gordon W. MacDonald, Theorem 1](https://doi.org/10.4153/CJM-1995-043-3)
-- [Zachary Cramer, Conjecture 5.1](https://arxiv.org/pdf/1907.09635#page=16)
+- [Zachary Cramer, Theorem 3.6](https://arxiv.org/pdf/1907.09635#page=12) and [Conjecture 5.1](https://arxiv.org/pdf/1907.09635#page=16)
 - [Michiya Mori, Theorem 4](https://arxiv.org/pdf/2307.04463#page=3)
 - [Masaki Izumi and Michiya Mori, Theorem 3](https://arxiv.org/pdf/2406.09234#page=2)
 
