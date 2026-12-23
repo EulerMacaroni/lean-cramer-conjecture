@@ -6,6 +6,7 @@ December 23, 2026 · Review draft
 
 ```bibtex
 @misc{DeterminantsFrames2026,
+  key          = {From projections to nilpotents},
   title        = {From projections to nilpotents via determinants and frames},
   howpublished = {Preprint},
   year         = {2026},
