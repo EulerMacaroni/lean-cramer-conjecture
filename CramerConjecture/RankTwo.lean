@@ -1,7 +1,6 @@
 module
 
 public import CramerConjecture.TraceBound
-import CramerConjecture.PartialSums
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Tactic.Linarith

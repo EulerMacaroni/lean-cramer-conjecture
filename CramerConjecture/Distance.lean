@@ -16,6 +16,8 @@ open Real
 
 namespace CramerConjecture
 
+abbrev Space (n : ℕ) := EuclideanSpace ℂ (Fin n)
+
 abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
 
 variable {n : ℕ}

@@ -12,8 +12,6 @@ open scoped InnerProductSpace
 
 namespace CramerConjecture
 
-abbrev Space (n : ℕ) := EuclideanSpace ℂ (Fin n)
-
 variable {n : ℕ}
 
 private noncomputable def prefixVector (n : ℕ) (s : ℕ → ℝ) (k : ℕ) : Space n :=

@@ -2,6 +2,7 @@ module
 
 public import CramerConjecture.CorankOneWeights
 public import CramerConjecture.PartialSums
+import CramerConjecture.NilpotentFlag
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -20,44 +21,6 @@ open scoped InnerProductSpace
 namespace CramerConjecture
 
 variable {n : ℕ} {d : ℝ}
-
-private theorem next_subspace (N : Space n →L[ℂ] Space n) (hN : IsNilpotent N)
-    (S : Submodule ℂ (Space n)) (hS : finrank ℂ S < n) (hinv : ∀ z ∈ S, N z ∈ S) :
-    ∃ T : Submodule ℂ (Space n), S < T ∧ finrank ℂ T ≤ finrank ℂ S + 1 ∧
-      ∀ z ∈ T, N z ∈ S := by
-  have htop : S ≠ ⊤ := by
-    intro h
-    rw [h, finrank_top] at hS
-    simp [Space] at hS
-  have hex : ∃ y, y ∉ S ∧ N y ∈ S := by
-    by_contra! h
-    apply htop
-    apply top_unique
-    intro y _
-    by_contra hy
-    have hout (k : ℕ) : (N ^ k) y ∉ S := by
-      induction k with
-      | zero => rw [pow_zero]; exact hy
-      | succ k ih =>
-        rw [pow_succ']
-        exact h _ ih
-    obtain ⟨k, hk⟩ := hN
-    apply hout k
-    rw [hk]
-    exact S.zero_mem
-  obtain ⟨y, hy, hNy⟩ := hex
-  have hne : y ≠ 0 := fun h => hy (h.symm ▸ S.zero_mem)
-  refine ⟨S ⊔ ℂ ∙ y, ⟨le_sup_left, ?_⟩, ?_, ?_⟩
-  · intro h
-    exact hy (h (Submodule.mem_sup_right (mem_span_singleton_self y)))
-  · have h := S.finrank_sup_add_finrank_inf_eq (ℂ ∙ y)
-    rw [finrank_span_singleton hne] at h
-    exact (Nat.le_add_right _ _).trans h.le
-  · intro z hz
-    obtain ⟨x, hx, v, hv, rfl⟩ := Submodule.mem_sup.mp hz
-    obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hv
-    rw [map_add, map_smul]
-    exact S.add_mem (hinv x hx) (S.smul_mem _ hNy)
 
 private theorem strict_error {P N : Space n →L[ℂ] Space n} (hs : ‖P - N‖ < d)
     {S : Submodule ℂ (Space n)} {z : Space n} (hz : z ≠ 0) (hNz : N z ∈ S) :
@@ -229,7 +192,7 @@ public theorem corank_one_lower_bound (w : CorankOneWeights n d) (hn : 0 < n)
     | zero => exact ⟨⊥, by simp, by simp, by simp⟩
     | succ k ih =>
       obtain ⟨S, hdim, hinv, hlen⟩ := ih (by omega)
-      obtain ⟨T, hst, hdim', hNT⟩ := next_subspace N hN S (by omega) hinv
+      obtain ⟨T, hst, hdim', hNT⟩ := exists_lowered_extension N hN S (by omega) hinv
       have ha : w.s k ≤ ‖S.starProjection u‖ ^ 2 := by
         by_cases h : k = 0
         · rw [h, w.zero]
