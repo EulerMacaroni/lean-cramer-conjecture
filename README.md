@@ -9,6 +9,8 @@ $$
 
 [The main theorems](CramerConjecture/GeneralUpper.lean) cover both a fixed projection and the minimum over all projections of rank $r$. The proof combines a [determinant lower bound](CramerConjecture/GeneralLower.lean) with a [frame construction](CramerConjecture/FrameSteps.lean) that attains it.
 
+[Read the preprint (PDF)](preprint/article.pdf) · [Citation and LaTeX source](preprint/README.md)
+
 ## Papers
 
 - [Gordon W. MacDonald, Theorem 1](https://doi.org/10.4153/CJM-1995-043-3)

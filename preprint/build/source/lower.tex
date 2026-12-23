@@ -1,0 +1,228 @@
+\clearpage
+\section{Corners and positive chains}\label{sec:flags}
+We use Lean's convention $\ip{x}{y}=x^*y$, linear in $y$. Thus
+$vv^*x=\ip{v}{x}v$.\footnote{Cramer writes the inner product with the
+linear variable first. The matrix $uv^*$ here represents his $u\otimes v^*$.}
+For Hermitian matrices $A\le B$ means that $B-A$ is positive semidefinite.
+Square roots of positive matrices are always the positive ones. Set
+$d=(2\cos\theta)^{-1}$ throughout. We have $0<\theta\le\pi/3$ and
+$1/2<d\le1$.
+
+\begin{example}[Two copies of a two-dimensional pair]\label{ex:24}
+On $\C^2$ take
+\[
+ Q=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+Then $J^2=0$ and $(Q-J)^*(Q-J)=I/2$. Two copies give
+$\norm{(Q\oplus Q)-(J\oplus J)}=1/\sqrt2$, the value predicted for
+$(r,n)=(2,4)$. Why can't a nilpotent that mixes the two copies improve this bound?
+To answer this we choose coordinates adapted to the competing nilpotent.
+\end{example}
+
+A \emph{complete flag} is a chain of subspaces
+$0=H_0\subset H_1\subset\cdots\subset H_n=\C^n$ with $\dim H_k=k$.
+Write $E_k$ for the orthogonal projection onto $H_k$ and $\perpE{k}=I-E_k$.
+In an adapted basis these are Cramer's coordinate projections.
+They play the role of $P_k$ in \cite[Lemmas~4 and~7]{IM}.
+
+\begin{lemma}[The corner bound]\label{lem:corner}
+Given $N^n=0$, there is a complete flag with $NH_k\subset H_{k-1}$.
+For every such flag and every $1\le k\le n$,
+\begin{equation}\label{eq:corner}
+           \norm{\perpE{k-1}PE_k}\le \norm{P-N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If an invariant subspace $H$ is proper, the induced nilpotent on
+$\C^n/H$ has a nonzero kernel vector. Choose a representative $u\notin H$
+with $Nu\in H$. Adjoining $u$ increases dimension by one and maps the
+larger space into $H$. Iterate from zero. Now
+$\perpE{k-1}NE_k=0$, so the corner in \eqref{eq:corner} is a compression
+on the left and right of $P-N$ by contractions.
+\end{proof}
+
+\begin{lemma}[Compression]\label{lem:compression}
+Put $A_k=PE_kP$. Then
+\begin{equation}\label{eq:chain}
+ 0=A_0\le A_1\le\cdots\le A_n=P,\qquad \rank(A_k-A_{k-1})\le1.
+\end{equation}
+For $0\le A\le B\le P$ define $h(A,B)=\norm{(I-A)^{1/2}B^{1/2}}$. Then
+$\norm{\perpE{k-1}PE_k}=h(A_{k-1},A_k)$.
+\end{lemma}
+\begin{proof}
+The increment is $P(E_k-E_{k-1})P$, a compression of a rank-one
+projection. For any matrices $X,Y$, the identity
+$\norm{Z}^2=\norm{Z^*Z}=\norm{ZZ^*}$ applied twice gives
+\[
+ \norm{XY}=\norm{(X^*X)^{1/2}Y}
+          =\norm{(X^*X)^{1/2}(YY^*)^{1/2}}.
+\]
+Take $X=\perpE{k-1}P$ and $Y=PE_k$. This gives $X^*X=P-A_{k-1}$
+and $YY^*=A_k$. Since $\ran A_k^{1/2}\subseteq\ran P$, replacing
+$P-A_{k-1}$ by $I-A_{k-1}$ leaves the squared norm unchanged.
+\end{proof}
+
+\noindent
+The rank condition is the reason for using a complete flag. Consecutive
+kernels of powers of $N$ may differ by several dimensions. Along a step of a complete flag, the
+determinant we need is affine in the step parameter.
+
+\clearpage
+\section{The angle of one step}\label{sec:det}
+For $0<t\le\pi/2$ set
+\[
+ z_t=2\cos t\,\ee^{-\ii t}=1+\ee^{-2\ii t},\qquad
+ D_t(A)=\det(I-z_tA).
+\]
+The choice of $z_t$ turns the change of variables in \cite[eq.~(2)]{IM}
+into elementary geometry. The argument of a point on a chord recovers
+the angle from its scalar weight.
+
+\medskip
+\noindent\begin{minipage}[c]{.61\linewidth}
+For $0<t<\pi/2$ and $0\le x\le\pi-2t$ put
+\[
+ f_t(x)=\frac{\sin x}{2\cos t\,\sin(x+t)}.
+\]
+The sine addition formula gives
+\begin{equation}\label{eq:chord}
+  1-z_tf_t(x)=\frac{\sin t}{\sin(x+t)}\,\ee^{\ii x}.
+\end{equation}
+Thus one eigenvalue $f_t(x)$ contributes $x$ to
+the angle of $D_t(A)$ modulo $2\pi$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.48,>=Latex,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (R) at (1,0);
+  \coordinate (L) at (112:1);
+  \coordinate (X) at ($(R)!.375!(L)$);
+  \draw[->,gray!75] (-.75,0)--(1.32,0);
+  \draw[->,gray!75] (0,-.22)--(0,1.27);
+  \draw[gray!70,thin] (R) arc (0:132:1);
+  \draw[ink,thick] (R)--(L);
+  \draw[ink,densely dashed] (O)--(L);
+  \draw[rust,semithick] (O)--(X);
+  \draw[rust,->] (.32,0) arc (0:35.6:.32);
+  \node[rust] at (16:.47) {$x$};
+  \fill[ink] (R) circle (1pt) node[below=2pt] {$1$};
+  \fill[ink] (L) circle (1pt) node[above left=-1pt] {$1-z_t$};
+  \fill[rust] (X) circle (1.25pt) node[above right=1.7pt,fill=white,inner sep=1.3pt] {$1-z_tf_t(x)$};
+  \node[below left=-1pt] at (O) {$0$};
+\end{tikzpicture}
+\end{minipage}
+\medskip
+
+For a step $A\le B$, consider the rotated product
+\begin{equation}\label{eq:W}
+ W_t(A,B)=\ee^{-\ii t}\overline{D_t(A)}D_t(B).
+\end{equation}
+Its argument is the change in angle minus $t$, modulo $2\pi$.
+The product is defined even at a zero of either determinant.
+
+\begin{lemma}[One-step identity]\label{lem:sign}
+Let $A,B$ be Hermitian with $\rank(B-A)\le1$. Then
+\begin{equation}\label{eq:im}
+ \imag W_t(A,B)=-\sin t\,\det\!\bigl(I-4\cos^2t\,(I-A)B\bigr).
+\end{equation}
+In particular, for $0\le A\le B\le I$ the condition $2\cos t\,h(A,B)<1$
+places $W_t(A,B)$ in the open lower half-plane.
+\end{lemma}
+
+\begin{proof}
+Abbreviate $z=z_t$, $c=4\cos^2t=z+\bar z=z\bar z$, $H=B-A$ and
+$T=I-c(I-A)B$. Multiplication in the indicated order gives
+\[
+ (I-\bar z A)(I-zB)=T+\bar z H,\qquad
+ (I-zA)(I-\bar z B)=T+zH.
+\]
+As $\rank H\le1$, $\det(T+sH)=\det T+s b$ for some $b\in\C$.
+Indeed, every term taking two or more columns from $H$ vanishes by
+multilinearity and alternation. This also covers singular $T$.
+
+The two determinants on the left are conjugates, by Hermiticity and
+multiplicativity. Multiply the first by $\ee^{-\ii t}$ and the second
+by $\ee^{\ii t}$ and subtract. Since $\ee^{-\ii t}\bar z=\ee^{\ii t}z$,
+the coefficients of $b$ cancel. The result is
+$2\ii\,\imag W_t=-2\ii\sin t\,\det T$.
+
+Finally, $\det(I-XY)=\det(I-YX)$ gives
+\[
+ \det T=\det\!\bigl(I-c B^{1/2}(I-A)B^{1/2}\bigr).
+\]
+The positive matrix being subtracted has norm $c\,h(A,B)^2<1$,
+so the last determinant is positive. This proves the sign assertion.
+\end{proof}
+
+\clearpage
+\section{Summing the angles}\label{sec:lower}
+Let $(A_k)_{k=0}^n$ satisfy \eqref{eq:chain}. Write $\Arg$ for the
+principal argument with values in $(-\pi,\pi]$. When the terms are
+nonzero put
+\[
+ \Phi(t)=\sum_{k=1}^n\Arg W_t(A_{k-1},A_k).
+\]
+The intermediate determinants cancel in the product up to positive
+factors. That determines $\Phi$ only modulo a full turn. In this
+problem a full turn can change the conclusion.
+
+\begin{lemma}[Fixing the argument]\label{lem:lift}
+Let $0<s\le\pi/2$. Suppose that for every $t\in[s,\pi/2]$ and every
+$k$, $\imag W_t(A_{k-1},A_k)<0$. Then, as an equality in $\R$,
+\begin{equation}\label{eq:lift}
+      \Phi(s)=r(\pi-2s)-ns .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each argument is continuous on the open lower half-plane. Also,
+$D_t(0)=1$ and $D_t(P)=(1-z_t)^r$ since $P$ has $r$ eigenvalues
+equal to one and the remaining eigenvalues zero. Thus
+\[
+ \prod_{k=1}^n W_t(A_{k-1},A_k)
+   =\ee^{- \ii nt}(1-z_t)^r
+     \prod_{k=1}^{n-1}|D_t(A_k)|^2.
+\]
+All factors are nonzero by hypothesis and $1-z_t=\ee^{\ii(\pi-2t)}$.
+Consequently $\Phi(t)-[r(\pi-2t)-nt]$ lies in $2\pi\mathbb Z$ and
+is continuous, hence constant. At $t=\pi/2$ we have $z_t=0$, every
+$W_t=-\ii$, and both sums equal $-n\pi/2$. The constant is zero.
+\end{proof}
+
+\begin{proposition}[Lower bound and equality]\label{prop:bound}
+Every chain \eqref{eq:chain} satisfies
+\[
+          \max_{1\le k\le n} h(A_{k-1},A_k)\ \ge\ d .
+\]
+If the maximum is $d$, then every step has norm $d$.
+\end{proposition}
+\begin{proof}
+If all steps had norm less than $d$, then for $\theta\le t\le\pi/2$,
+\[
+   2\cos t\,h(A_{k-1},A_k)\le2\cos\theta\,h(A_{k-1},A_k)<1 .
+\]
+Lemmas~\ref{lem:sign} and~\ref{lem:lift} give
+$\Phi(\theta)=r(\pi-2\theta)-n\theta=0$ by \eqref{eq:balance}.
+But each summand is negative.
+
+Now assume every step has norm at most $d$. The strict argument applies
+on $[s,\pi/2]$ for every $s>\theta$ up to $\pi/2$. As $s\downarrow\theta$,
+the right side of \eqref{eq:lift} tends to zero. Each summand lies
+between the sum and zero, so each tends to zero. A step of norm less
+than $d$ would still be in the open lower half-plane at $\theta$, with
+a strictly negative limiting argument. This is impossible.
+\end{proof}
+
+Combining this proposition with Lemmas~\ref{lem:corner} and~\ref{lem:compression}
+proves $\norm{P-N}\ge d$. If $N$ attains the bound, then
+every corner of every complete flag lowered by $N$ has norm $d$.
+
+\begin{nb}{Why the number of steps matters}
+The same proof works for a chain of $m$ increments of rank at most one
+ending at $P$. In \eqref{eq:lift} replace $n$ by $m$, and the critical
+angle becomes $r\pi/(m+2r)$. This is the more general statement proved
+in \lean{PositiveChain.exists_large_step}. The restriction on the ranks
+of the increments is important. A flag from the kernels of $N^k$ can
+have fewer steps, but its increments need not have rank one.
+\end{nb}

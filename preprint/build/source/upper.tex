@@ -1,0 +1,188 @@
+\clearpage
+\section{From a frame to a nilpotent}\label{sec:frame}
+For the upper bound we work backwards. If $E_k$ projects onto the
+first $k$ members of an orthonormal basis $(e_i)$, the compressed
+increments are $v_kv_k^*$ with $v_k=Pe_k$. Thus $\sum v_kv_k^*=P$.
+Such a family is called a \emph{Parseval frame} for $H=\ran P$.
+It may have more than $\dim H$ members. We shall prescribe the $v_k$
+first and recover a basis afterwards.
+
+\begin{lemma}[Lifting the frame]\label{lem:liftframe}
+If $v_1,\ldots,v_n\in H$ and $\sum_{k=1}^n v_kv_k^*=P$, there is an
+orthonormal basis of $\C^n$ with $Pe_k=v_k$ for every $k$.
+\end{lemma}
+\begin{proof}
+The map $H\to\C^n$ given by $x\mapsto(\ip{v_k}{x})_{k=1}^n$ preserves
+norms, since $\sum_k|\ip{v_k}{x}|^2=\ip{x}{Px}$. Extend it to a unitary
+$U$ on $\C^n$ by matching orthonormal bases of the two orthogonal
+complements. If $e_k$ is the inverse image of the $k$th coordinate
+vector, then $\ip{Pe_k}{x}=\ip{e_k}{x}=\ip{v_k}{x}$ for $x\in H$.
+\end{proof}
+
+Put $A_k=\sum_{i=1}^k v_iv_i^*$ and $R_k=P-A_k$. The remainder $R_k$
+is the part of $P$ still to be decomposed. The next lemma explains
+exactly which extra information the construction should supply.
+
+\begin{lemma}[Completion by a Gram identity]\label{lem:gram}
+Suppose a frame as above admits $y_k,z_k\in H$ satisfying
+\begin{equation}\label{eq:witness}
+ z_k=R_{k-1}y_k,\qquad (I-R_k)z_k=d^2y_k,\qquad
+ \ip{v_k}{z_k}\ne0\qquad(1\le k\le n).
+\end{equation}
+Then there exists $N$ with $N^n=0$ and $(P-N)^*(P-N)=d^2I$.
+\end{lemma}
+\begin{proof}
+Lift the frame by Lemma~\ref{lem:liftframe}. With $E_k$ as above,
+$A_k=PE_kP$. Put $x_k=E_k z_k$. The coefficient of $e_k$ in $x_k$ is
+$\ip{v_k}{z_k}\ne0$. Thus $x_1,\ldots,x_k$ span $H_k=\ran E_k$ by
+triangularity. Define $N$ on this basis by
+\[
+      Nx_k=E_{k-1}Px_k,\qquad w_k=(P-N)x_k=\perpE{k-1}Px_k.
+\]
+This makes $NH_k\subseteq H_{k-1}$, so $N^n=0$. Since $Pz_k=z_k$,
+\[
+ Px_k=A_kz_k=d^2y_k,\qquad
+ Pw_k=(P-PE_{k-1}P)Px_k=d^2z_k.
+\]
+Now let $i\le j$. The vector $w_j$ is orthogonal to $H_{j-1}$ and
+$x_i\in H_j$. These two inclusions give
+\begin{align*}
+ \ip{w_i}{w_j}
+ &=\ip{Px_i}{w_j}=\ip{x_i}{Pw_j}\\
+ &=d^2\ip{x_i}{z_j}=d^2\ip{x_i}{x_j}.
+\end{align*}
+Conjugate symmetry supplies the remaining entries. Equality of the Gram
+matrices up to the factor $d^2$ proves the claim on the whole space.
+\end{proof}
+
+\noindent
+To see where \eqref{eq:witness} comes from, eliminate $z_k$. On $H$
+the equation becomes
+\[
+             A_k(P-A_{k-1})y_k=d^2y_k .
+\]
+Its nonzero eigenvalues are those of
+$A_k^{1/2}(P-A_{k-1})A_k^{1/2}$, by the identity for $\det(I-XY)$.
+This is the squared corner problem of Lemma~\ref{lem:compression}.
+The extra condition $\ip{v_k}{z_k}\ne0$ certifies that the vector
+found at step $k$ adds a dimension to the basis.
+
+\clearpage
+\section{How to spend the angles}\label{sec:angles}
+Suppose $r<n$. Write $L=\pi-2\theta$ and $D=d^2$. Then
+$0<\theta<L$, $D>1/4$, and $n\theta=rL$. A fresh orthogonal direction
+will have angle $L$. Each step removes $\theta$ from the total remaining
+angle. We use the scalar function of \eqref{eq:chord} at $t=\theta$,
+\begin{equation}\label{eq:f}
+ f(x)=\frac{\sin x}{2\cos\theta\,\sin(x+\theta)},\qquad 0\le x\le L .
+\end{equation}
+We use the distribution of angles from Izumi and Mori
+\cite[Lemma~22]{IM}. We track the remainder and construct the vectors
+in \eqref{eq:witness} at the same time.
+
+\begin{lemma}[Scalar identities]\label{lem:trig}
+The function $f$ increases strictly from $0$ to $1$, and
+$f(L-x)=1-f(x)$. Moreover,
+\begin{align}
+ f(x)\bigl(1-f(x-\theta)\bigr)&=D &&(\theta\le x\le L),\label{eq:single}\\
+ (D-p)(D-b)&=Dpb &&(0<x\le\theta),\label{eq:cross}
+\end{align}
+where $p=f(x)$ and $b=f(\theta-x)$ in \eqref{eq:cross}.
+\end{lemma}
+\begin{proof}
+The denominator of $f$ is positive. Differentiating gives
+$f'(x)=d\sin\theta/\sin^2(x+\theta)>0$. From
+$2\cos\theta\sin(x+\theta)=\sin x+\sin(x+2\theta)$ we get
+\[
+ 1-f(x)=d\,\frac{\sin(x+2\theta)}{\sin(x+\theta)}=f(L-x).
+\]
+This proves the endpoints and, on replacing $x$ by $x-\theta$,
+gives \eqref{eq:single}. Similarly,
+\[
+ D-f(x)=D\,\frac{\sin(\theta-x)}{\sin(x+\theta)}.
+\]
+Multiplying this identity at $x$ and $\theta-x$ gives \eqref{eq:cross}.
+\end{proof}
+
+\subsection{The invariant}
+At each stage the remainder has the form
+\begin{equation}\label{eq:rem}
+     R=f(x)uu^*+\sum_{i=1}^{m}u_i u_i^*,
+     \qquad x+mL=k\theta ,
+\end{equation}
+where $u,u_1,\ldots,u_m$ are orthonormal in $H$ and $k$ is the number
+of steps left. The direction $u$ is active, and $u_1,\ldots,u_m$ are
+unused. Initially $R=P$, $x=L$, $m=r-1$ and $k=n$.
+
+\subsection{A step in one direction}
+If $x>\theta$, or if $x=\theta$ and $m=0$, put $p=f(x)$, $q=f(x-\theta)$.
+Set
+\[
+   v=\sqrt{p-q}\,u,\qquad R'=R-vv^*,\qquad y=u,\qquad z=pu.
+\]
+This replaces $x$ by $x-\theta$. We have $z=Ry$,
+$(I-R')z=p(1-q)u=Dy$ by \eqref{eq:single}, and
+$\ip{v}{z}=p\sqrt{p-q}>0$. This is the entire construction when
+$r$ divides $n$, apart from changing the active direction at an endpoint.
+For a nonintegral ratio, a step can begin in one direction and finish in another.
+
+\clearpage
+\section{A step across two directions}\label{sec:cross}
+Assume $0<x\le\theta$ and $m\ge1$. Choose an unused unit vector $w$.
+On the plane with ordered basis $(u,w)$ the remainder has matrix
+$\diag(p,1)$, with $p=f(x)$. After finishing the active direction, we
+must remove another $\theta-x$ from the next one. Thus set
+\[
+ b=f(\theta-x),\qquad q=1-b=f\bigl(L-(\theta-x)\bigr).
+\]
+Here $p>0$ and $p+b<1$, since $\theta-x<L-x$ and $f(L-x)=1-p$.
+The new angle $L-(\theta-x)$ lies in $(0,L]$. When $x=\theta$ the update simply changes the active direction from $u$ to $w$.
+
+\begin{lemma}[The plane update]\label{lem:plane}
+There are vectors $v,y,z$ in this plane for which $R'=R-vv^*$ has
+one nonzero eigenvalue $q$ on the plane and
+\[
+         z=Ry,\qquad (I-R')z=Dy,\qquad \ip{v}{z}=1.
+\]
+\end{lemma}
+\begin{proof}
+First find the new active direction. Take
+\[
+ s=\sqrt{\frac{b}{1-p}},\quad a=\sqrt{1-s^2},\quad
+ \ell=\sqrt p\,a,\qquad
+ v=\begin{pmatrix}\ell\\ s\end{pmatrix},\quad u'=\frac1{\sqrt q}\begin{pmatrix}-\sqrt p\,s\\ a\end{pmatrix}.
+\]
+The squared length of the numerator of $u'$ is $ps^2+a^2=1-b=q$.
+The off-diagonal entries cancel in
+\[
+       vv^*+qu'u'^*=\begin{pmatrix}p&0\\0&1\end{pmatrix}.
+\]
+This proves the update, with the other unused directions unchanged.
+
+To see how to choose the witnesses, impose $\ip{v}{Ry}=1$.
+Then $(I-R')Ry=Dy$ reduces on the plane to
+$(DI-R+R^2)y=v$. The two diagonal entries of this last matrix are
+$g=D-p(1-p)>0$ and $D>0$, since $p(1-p)\le1/4<D$. Accordingly take
+\[
+              y=\begin{pmatrix}\ell/g\\s/D\end{pmatrix},\qquad z=Ry=\begin{pmatrix}p\ell/g\\s/D\end{pmatrix}.
+\]
+It remains to verify the imposed normalization. Using $\ell^2=p(1-s^2)$
+and $(1-p)s^2=b$ gives
+\begin{align*}
+ Dg\,(\ip{v}{z}-1)
+  &=Dp\ell^2+gs^2-Dg\\
+  &=-(D-p)(D-b)+Dpb=0
+\end{align*}
+by \eqref{eq:cross}. This proves all three equations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, upper bound]
+For $r<n$ apply the two updates to \eqref{eq:rem}. At any nonterminal
+stage $x>0$. If $m=0$, the identity $x=k\theta$ forces $x\ge\theta$.
+Otherwise the plane update is available whenever $x\le\theta$.
+It decreases $m$ by one and replaces $x$ by $L-\theta+x$, so in either
+case $x+mL$ decreases by $\theta$. After $n$ steps it is zero.
+Thus $R_n=0$ and $\sum_k v_kv_k^*=P$. Lemma~\ref{lem:gram}
+applies by construction. For $r=n$ take $N=0$, since $P=I$ and $d=1$.
+Together with Proposition~\ref{prop:bound} this proves \eqref{eq:main}.
+\end{proof}

@@ -1,0 +1,76 @@
+\clearpage
+\section{The formalization in Lean}\label{sec:lean}
+The development uses Lean~4 \cite{Lean} and Mathlib \cite{Mathlib},
+both at version 4.37.1. The formal theorem concerns complex matrices in
+finite dimension. The file \lean{Distance.lean} opens the scope
+\lean{Matrix.Norms.L2Operator}, so the matrix norm is the operator norm
+on Euclidean space. The predicate \lean{IsStarProjection} combines
+idempotence and self-adjointness. The library identifies nilpotence in
+$M_n(\C)$ with $N^n=0$ by Cayley--Hamilton.
+
+\paragraph{From the paper to the declarations.}
+All names below are relative to \lean{CramerConjecture}. In the code,
+step $k$ starts at $A_k$ and ends at $A_{k+1}$, beginning with $k=0$.
+The sum of the arguments is first computed in \lean{Real.Angle}, where
+a full turn is zero. For the real identity Lean uses the intermediate
+value theorem on the difference of the two sides of \eqref{eq:lift}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration\\
+\midrule
+Complete flag and compression & \lean{exists_chain_of_nilpotent}\\
+Rank-one determinant & \lean{det_affine_of_rank_le_one}\\
+Imaginary part in \eqref{eq:im} & \lean{DetAngle.im_step}\\
+Real angle sum in \eqref{eq:lift} & \lean{DetAngle.phaseSum_eq}\\
+Sharpness at equality & \lean{ProjectionFlag.corner_eq_of_optimal}\\
+Lower bound & \lean{value_le_distance}\\
+Frame completion & \lean{Frame.complete}\\
+Plane update & \lean{Frame.Directions.crossing}\\
+Exhaustion of the remainder & \lean{Frame.decompose_projection}\\
+Scaled isometry witness & \lean{exists_nilpotent_of_projection}\\
+Fixed projection and varying pair & \lean{cramer_conjecture}, \lean{cramer_minimum}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The frame formalization records \eqref{eq:witness} in \lean{Frame.Decomposes}.
+Its proofs proceed by induction on the number of steps left, with
+\eqref{eq:rem} as invariant. The theorem \lean{Frame.complete} constructs a
+linear map on the basis $(x_k)$ and applies \lean{norm_eq_of_gram}.
+The final proof combines this witness with \lean{value_le_distance} using
+\lean{statement_iff_upper_bound}.
+
+The checked revision is \lean{c225b86}. The accompanying README gives
+build instructions. Both forms of the theorem depend only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\renewcommand{\markboth}[2]{}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{.42ex}
+\bibitem{Cramer} Z.~Cramer.
+\href{https://doi.org/10.4153/S0008439520000211}{The distance from a rank $n-1$ projection to the nilpotent operators on $\C^n$}.
+\textit{Canad. Math. Bull.} \textbf{64} (2021), 54--74.
+\href{https://arxiv.org/abs/1907.09635v3}{arXiv:1907.09635v3}.
+\bibitem{IM} M.~Izumi and M.~Mori.
+\href{https://arxiv.org/abs/2406.09234}{Determination of the distance from a projection to nilpotents}.
+Preprint, arXiv:2406.09234 (2024).
+\bibitem{MacDonald} G.~W.~MacDonald.
+\href{https://doi.org/10.4153/CJM-1995-043-3}{Distance from projections to nilpotents}.
+\textit{Canad. J. Math.} \textbf{47} (1995), 841--851.
+\bibitem{Mathlib} The mathlib Community.
+\href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}.
+\textit{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs}, ACM, 2020, 367--381.
+\bibitem{Mori} M.~Mori.
+\href{https://doi.org/10.1016/j.laa.2023.09.011}{On the distance from a matrix to nilpotents}.
+\textit{Linear Algebra Appl.} \textbf{679} (2023), 99--103.
+\href{https://arxiv.org/abs/2307.04463}{arXiv:2307.04463}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}.
+\textit{Automated Deduction, CADE 28}, Springer, 2021, 625--635.
+\end{thebibliography}
+\endgroup

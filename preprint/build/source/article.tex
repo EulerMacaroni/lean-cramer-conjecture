@@ -1,0 +1,141 @@
+% Run "make" here to build ../../article.pdf with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.93in,top=1.02in,
+  headheight=15pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage{microtype,booktabs,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{174D59}
+\definecolor{rust}{HTML}{9F471B}
+\definecolor{muted}{HTML}{4D585E}
+\hypersetup{pdftitle={From projections to nilpotents via determinants and frames},
+  pdfauthor={},pdfsubject={A Lean proof of Cramer's distance formula for complex matrices},
+  pdfkeywords={nilpotent matrices, orthogonal projections, operator norm, Lean},
+  colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textsc{From projections to nilpotents}}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titlespacing*{\section}{0pt}{2ex plus .4ex minus .2ex}{1ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.5em}{}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .3ex minus .2ex}{.55ex}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=.25ex,topsep=.45ex}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=9000
+\widowpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newenvironment{nb}[1]{\par\smallskip\begingroup\small\noindent
+  \textit{\color{ink}N.B.}\enspace\textbf{#1.}\enspace}{\par\endgroup\smallskip}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Nil}{\mathcal N(\C^n)}
+\newcommand{\Proj}{\mathcal P(\C^n)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\perpE}[1]{E_{#1}^{\perp}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\papertitle}{From projections to nilpotents\\[2pt]via determinants and frames}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\papertitle\par}
+  \vspace{8pt}
+  {\small\color{muted}\textsc{Preprint}\quad$\cdot$\quad 23 December 2026}
+\end{center}
+\begin{quotation}
+\small\noindent\textbf{Abstract.}
+We give a finite-dimensional proof, formalized in Lean~4, of the distance
+formula conjectured by Cramer and proved by Izumi and Mori. For the lower
+bound we associate a complex determinant to each member of a chain of
+positive matrices. A rank-one increment controls the sign of a single
+imaginary part. Varying the angle removes the ambiguity of the argument
+modulo $2\pi$. For the upper bound we construct a frame by updates in
+at most two dimensions. The same updates supply a basis on which a Gram
+matrix calculation certifies an optimal nilpotent.
+\end{quotation}
+
+\section{The distance problem}\label{sec:problem}
+A nonzero orthogonal projection fixes a unit vector, whereas a nilpotent
+eventually sends every vector to zero. How close can these two operators
+be in a single application? The answer depends on the fraction of the
+space fixed by the projection.
+
+Write $\Proj$ for the orthogonal projections in $M_n(\C)$, $\Nil$ for
+the nilpotent matrices, and $\norm{\cdot}$ for the operator norm induced
+by the Euclidean norm. By Cayley--Hamilton, $N\in\Nil$ exactly when $N^n=0$.
+In Cramer's notation \cite{Cramer},
+\[
+ \nu_{r,n}=\inf\{\norm{P-N}: P\in\Proj,\ \rank P=r,\ N\in\Nil\}.
+\]
+Unitary conjugation preserves the norm and nilpotence, and carries any
+rank-$r$ projection to any other. Thus we may fix $P$.
+
+\begin{theorem}[Distance and attainment]\label{thm:main}
+Let $P=P^*=P^2$ have rank $1\le r\le n$. Then
+\begin{equation}\label{eq:main}
+ \min_{N^n=0}\norm{P-N}=\nu_{r,n}
+ =\frac12\sec\!\left(\frac{\pi}{n/r+2}\right)
+ =\frac{1}{2\cos\theta},\qquad \theta=\frac{r\pi}{n+2r}.
+\end{equation}
+There is a minimizing $N$ for which $\norm{(P-N)x}=\nu_{r,n}\norm{x}$
+for every $x\in\C^n$.
+\end{theorem}
+
+MacDonald \cite{MacDonald} obtained the rank-one formula. Cramer
+\cite[Theorem~3.6 and Conjecture~5.1]{Cramer} proved the corank-one case
+and proposed \eqref{eq:main}. Mori \cite[Theorem~4]{Mori} showed that
+rank one minimizes the distance among nonzero projections. Izumi and
+Mori \cite[Theorem~3]{IM} settled the conjecture in a theorem for
+finite factors, where the normalized trace replaces $r/n$.\footnote{Theorem numbers for Cramer, Mori, and Izumi and Mori refer to the arXiv versions listed in the references.}
+
+Our aim is to explain a matrix proof and its formalization. We retain the
+compression and angle parameter of \cite{IM}, then use rank-one
+determinant updates for the lower bound and a frame for the upper
+bound. The identity
+\begin{equation}\label{eq:balance}
+                 n\theta=r(\pi-2\theta)
+\end{equation}
+will do two jobs. It forces a sum of strictly negative angles to vanish
+if an approximation is too good, and it tells us exactly how many vectors
+to use in constructing an approximation that attains the bound.
+
+The lower bound occupies Sections~\ref{sec:flags}--\ref{sec:lower}.
+For the construction in Sections~\ref{sec:frame}--\ref{sec:cross}, the only
+fact needed from that argument is the angle in \eqref{eq:main}.
+Sections~\ref{sec:examples} and~\ref{sec:rigidity} examine the freedom
+in choosing a minimizer. Section~\ref{sec:lean} locates the results in Lean.
+
+\input{lower}
+\input{upper}
+\input{consequences}
+\input{formalization}
+\end{document}

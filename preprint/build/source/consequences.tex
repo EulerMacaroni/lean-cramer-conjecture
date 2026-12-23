@@ -1,0 +1,142 @@
+\clearpage
+\section{Rank two revisited}\label{sec:examples}
+The distinction between an exact boundary and a crossing is already
+visible in rank two. The diagram measures angles in units of $\theta$.
+Each numbered interval is one step. The ticks above and below each strip separate
+the two contributions of length $L$ to $2L=n\theta$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.94cm,y=1cm,font=\small]
+  \foreach \nn/\yy in {4/1.04,5/0} {
+    \pgfmathsetmacro{\mid}{\nn/2}
+    \node[left=7pt] at (0,\yy+.19) {$n=\nn$};
+    \fill[ink!14] (0,\yy) rectangle (\mid,\yy+.38);
+    \fill[rust!16] (\mid,\yy) rectangle (\nn,\yy+.38);
+    \draw[ink,very thick] (0,\yy)--(\mid,\yy);
+    \draw[rust,very thick] (\mid,\yy)--(\nn,\yy);
+    \foreach \j in {1,...,\nn}{
+       \draw[muted,line width=.35pt] (\j,\yy) -- (\j,\yy+.38);
+       \node at (\j-.5,\yy+.19) {\j};
+    }
+    \draw[muted,line width=.35pt] (0,\yy)--(0,\yy+.38)--(\nn,\yy+.38);
+    \draw[rust,semithick] (\mid,\yy-.12)--(\mid,\yy+.01);
+    \draw[rust,semithick] (\mid,\yy+.38)--(\mid,\yy+.5);
+  }
+  \node[above=1pt,ink] at (2,1.55) {$L=2\theta$};
+  \node[below=1pt,rust] at (2.5,-.07) {$L=5\theta/2$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{The middle step in dimension five}
+For $r=2,n=5$ we have $\theta=2\pi/9$ and $L=5\pi/9$.
+The first two steps leave $x=\theta/2$ in the active direction.
+Step three uses the last half-step there and the first half-step in
+the other direction. In Lemma~\ref{lem:plane} this gives
+\[
+ p=b=f(\theta/2)=\frac{d^2}{1+d},\qquad q=1-p .
+\]
+Indeed, $D-p>0$ by the last identity in the proof of Lemma~\ref{lem:trig},
+so \eqref{eq:cross} gives $D-p=dp$. The new active direction has angle
+$2\theta$. Two more one-dimensional steps finish the frame.
+
+\subsection{Different optimal pairs in dimension four}
+Example~\ref{ex:24} attains the bound with $N^2=0$. Is every closest
+pair unitarily equivalent to that example? The following calculation gives a
+negative answer.\footnote{The examples in this section and the deductions
+in Section~\ref{sec:rigidity} are supplementary arguments on paper. The
+Lean results they use are identified in Section~\ref{sec:lean}.}
+For $0\le a\le1$ set $b=\sqrt{1-a^2}$ and $t=b/(1+a^2)$. Consider
+\[
+ P_a=\frac12\begin{pmatrix}
+  1&a&0&-b\\ a&1&b&0\\ 0&b&1&a\\ -b&0&a&1
+ \end{pmatrix},\qquad
+ N_a=\begin{pmatrix}
+  0&a&-at&-t\\ 0&0&t&-at\\ 0&0&0&a\\ 0&0&0&0
+ \end{pmatrix}.
+\]
+The symmetric matrix $2P_a-I$ squares to $I$ and has trace zero, so
+$P_a$ is a projection of rank two. For $u=2at$, $v=2t-b$, we have
+$u^2+v^2=b^2$, $u=a(b+v)$ and $v+au=b$. Consequently the columns of
+\[
+ 2(P_a-N_a)=\begin{pmatrix}
+  1&-a&u&v\\ a&1&-v&u\\ 0&b&1&-a\\ -b&0&a&1
+ \end{pmatrix}
+\]
+are orthogonal of squared length two. Thus every pair is optimal.
+At $a=1$ we recover $J\oplus J$, of index two. If $0<a<1$, then
+$N_a^3=a^2t\,e_1 e_4^*\ne0$, so the index is four. The invariant
+$\norm{N_a^3}=a^2t$ is continuous and nonconstant, so it takes
+uncountably many values. Simultaneous unitary conjugation preserves
+this number. Conjugating each $P_a$ to the same projection therefore
+gives uncountably many inequivalent minimizers even for fixed $P$.
+
+\clearpage
+\section{What a fixed flag determines}\label{sec:rigidity}
+The last example raises a more precise question. Can two different
+minimizers lower the \emph{same} complete flag? We give a short argument
+from sharpness of the corners. It is closely related to the unitary
+completion criterion recorded in \cite[Theorem~4.1]{Cramer}.
+
+\begin{corollary}\label{cor:rigidity}
+For any closest nilpotent $N$ to $P$, the error $P-N$ is $d$ times a
+unitary. For fixed $P$ and a fixed complete flag, at most one closest
+nilpotent lowers that flag.
+\end{corollary}
+\begin{proof}
+Choose a complete flag lowered by $N$. By Proposition~\ref{prop:bound}
+and Lemmas~\ref{lem:corner} and~\ref{lem:compression}, all its corners have
+norm $d$. Choose a unit vector $u_k\in H_k$ attaining the norm of the
+$k$th corner, so $\norm{\perpE{k-1}Pu_k}=d$. Such a vector exists by
+compactness of the unit sphere of $H_k$.
+
+For any orthogonal projection $E$,
+\begin{equation}\label{eq:half}
+ \norm{(I-E)PE}
+   =\tfrac12\norm{(I-E)(2P-I)E}\le\tfrac12,
+\end{equation}
+since $2P-I$ is unitary. As $d>1/2$, taking $E=E_{k-1}$ shows that
+$u_k\notin H_{k-1}$. Thus the $u_k$ form a basis.
+
+Write $T=P-N$. We have
+\[
+ d=\norm{\perpE{k-1}Tu_k}\le\norm{Tu_k}\le d.
+\]
+Equality for an orthogonal projection implies $Tu_k=\perpE{k-1}Pu_k$.
+These values on a basis determine $T$ solely from $P$ and the flag.
+Moreover, $d^2I-T^*T$ is positive semidefinite and its quadratic form
+vanishes on each $u_k$. Its positive square root kills a basis, so
+$T^*T=d^2I$, as required.
+\end{proof}
+
+\begin{nb}{The nilpotency index}
+Let $m(r,n)$ be the smallest $m\ge1$ for which some minimizer satisfies
+$N^m=0$. The index can vary among minimizers, as the family in
+Section~\ref{sec:examples} shows. For $r<n$ we have $d<1$, so $N$ is injective
+on $\ran P$. Indeed, any nonzero $x\in\ran P\cap\ker N$ would give
+$\norm{(P-N)x}=\norm{x}$. Hence $\dim\ker N\le n-r$. Each application of
+$N$ can decrease dimension by at most $\dim\ker N$, which gives
+\[
+       \rank N^k\ge n-k(n-r),\qquad
+       m(r,n)\ge \left\lceil\frac{n}{n-r}\right\rceil .
+\]
+Lean proves the rank estimate in \lean{rank_pow_bound_of_norm_lt_one}.
+In particular, every closest nilpotent in corank one has index $n$.
+
+There is a complementary bound $m(r,n)\ge\lceil n/r\rceil$.
+To see it, suppose $N^h=0$ for a minimizer with $h<n/r$.
+Set $t=\pi/(h+2)$, $d_h=(2\cos t)^{-1}$ and $s_j=f_t(jt)$.
+Then $d<d_h$, $s_0=0$, $s_h=1$ and $(1-s_j)s_{j+1}=d_h^2$.
+We claim $\norm{Px}^2<s_j\norm{x}^2$ for $0\ne x\in\ker N^j$.
+The case $j=0$ is empty. For $0\ne x\in\ker N^{j+1}$, put $y=Nx$.
+By induction $\norm{Py}\le\sqrt{s_j}\norm{y}$. Expanding the square
+and using $\ip{Px}{y}=\ip{Px}{Py}$ gives
+\[
+ (1-s_j)\norm{Px}^2\le\norm{Px-y}^2<d_h^2\norm{x}^2 .
+\]
+This proves the claim. At $j=h$ any unit vector in $\ran P$ contradicts
+it. The argument is the kernel induction in \lean{RankOneBound.lean}.
+\end{nb}
+
+A related question is whether the least possible index is unchanged
+when one replaces $P$ by $I-P$, that is, whether $m(r,n)=m(n-r,n)$
+for $0<r<n$. The distance formula alone gives no such symmetry.
